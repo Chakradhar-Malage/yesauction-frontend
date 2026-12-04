@@ -31,26 +31,25 @@ export default function Verification() {
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
-  e.preventDefault();
-  setLoading(true);
-  setError("");
-  setMessage("");
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setMessage("");
 
-  try {
-    await verifyMobileOtp(mobile, otp);
+    try {
+      await verifyMobileOtp(mobile, otp);
 
-    setMessage("Mobile number verified successfully!");
+      setMessage("Mobile number verified successfully!");
 
-    setTimeout(() => {
-      navigate("/", { replace: true });
-    }, 1500);
-
-  } catch (err: any) {
-    setError(err.response?.data?.message || "Invalid OTP");
-  } finally {
-    setLoading(false);
-  }
-};
+      setTimeout(() => { window.location.reload();
+        navigate("/", { replace: true });
+      }, 1500);
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Invalid OTP");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (userLoading) {
     return <div className="text-center py-20">Loading...</div>;
