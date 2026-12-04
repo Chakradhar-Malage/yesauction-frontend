@@ -25,6 +25,7 @@ import AdminAuctions from "./pages/AdminAuctions";
 import Help from "./pages/Help";
 import WonAuctions from "./pages/WonAuctions";
 import ProtectedRoute from "./Components/Auth/ProtectedRoute"; // ← Add this
+import Verification from "./pages/Verification";
 
 function App() {
   return (
@@ -39,7 +40,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/help" element={<Help />} />
 
-          {/* ========== Protected routes (require login) ========== */}
+          {/* ========== Protected routes (requires login) ========== */}
           <Route element={<ProtectedRoute />}>
             <Route path="/create-auction" element={<CreateAuction />} />
             <Route path="/my-auctions" element={<MyAuctions />} />
@@ -75,6 +76,7 @@ function App() {
         {/* Protect verify-mobile as well */}
         <Route element={<ProtectedRoute />}>
           <Route path="/verify-mobile" element={<VerifyMobile />} />
+          <Route path="/verification" element={<Verification />} />
         </Route>
       </Routes>
     </BrowserRouter>
