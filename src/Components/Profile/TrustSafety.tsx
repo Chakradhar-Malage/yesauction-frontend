@@ -28,15 +28,40 @@ export default function TrustSafety({ user }: { user: User }) {
           verified
           description="Your account email is registered."
         />
-        <VerificationRow
-          label="Mobile Number"
-          verified={mobileVerified}
-          description={
-            mobileVerified
-              ? "Your mobile number is verified."
-              : "Verify your mobile number to increase account security."
-          }
-        />
+
+        {/* Mobile Number with CTA */}
+        <div className="flex items-center justify-between border-b py-4 last:border-b-0">
+          <div>
+            <p className="font-medium text-gray-900">Mobile Number</p>
+            <p className="mt-0.5 text-sm text-gray-500">
+              {mobileVerified
+                ? "Your mobile number is verified."
+                : "Verify your mobile number to increase account security."}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {mobileVerified ? (
+              <span className="inline-flex items-center rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
+                ✓ Verified
+              </span>
+            ) : (
+              <>
+                <span className="inline-flex items-center rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-600">
+                  ! Not Verified
+                </span>
+                <button
+                  type="button"
+                  onClick={() => navigate(ROUTES.verification)}
+                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                >
+                  Verify Now
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
         <VerificationRow
           label="Identity Verification"
           verified={false}
