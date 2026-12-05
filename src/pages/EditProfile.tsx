@@ -11,11 +11,13 @@ export default function EditProfile() {
   const [formData, setFormData] = useState({
     username: "",
     email: "",
+    mobileNumber: "",
   });
 
   const [errors, setErrors] = useState({
     username: "",
     email: "",
+    mobileNumber: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -26,6 +28,7 @@ export default function EditProfile() {
       setFormData({
         username: user.username || "",
         email: user.email || "",
+        mobileNumber: user.mobileNumber || "",
       });
     }
   }, [user]);
@@ -38,10 +41,15 @@ export default function EditProfile() {
   // Validate form
   const validateForm = () => {
     let valid = true;
-    let newErrors = { username: "", email: "" };
+    let newErrors = { username: "", email: "", mobileNumber: "" };
 
     if (!formData.username.trim()) {
       newErrors.username = "Username is required";
+      valid = false;
+    }
+
+    if(!formData.mobileNumber.trim()){
+      newErrors.mobileNumber = "Mobile number is required";
       valid = false;
     }
 
@@ -175,6 +183,25 @@ export default function EditProfile() {
           />
           {errors.email && (
             <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+          )}
+        </div>
+
+        {/* Mobile Number */}
+        <div>
+          <label className="block mb-2 font-medium">Mobile Number</label>
+          <input
+            type="tel"
+            name="mobileNumber"
+            value={formData.mobileNumber}
+            onChange={handleChange}
+            className={`w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 ${
+              errors.mobileNumber
+                ? "border-red-500 focus:ring-red-500"
+                : "focus:ring-blue-500"
+            }`}
+          />
+          {errors.mobileNumber && (
+            <p className="text-red-500 text-sm mt-1">{errors.mobileNumber}</p>
           )}
         </div>
 
