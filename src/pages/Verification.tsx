@@ -40,9 +40,12 @@ export default function Verification() {
       await verifyMobileOtp(mobile, otp);
 
       setMessage("Mobile number verified successfully!");
-
-      setTimeout(() => { window.location.reload();
-        navigate("/", { replace: true });
+      setTimeout(() => {
+        if (user?.username) {
+          navigate(`/users/${user.username}`, { replace: true });
+        } else {
+          navigate("/", { replace: true });
+        }
       }, 1500);
     } catch (err: any) {
       setError(err.response?.data?.message || "Invalid OTP");
