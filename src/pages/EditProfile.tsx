@@ -11,7 +11,7 @@ export default function EditProfile() {
   const [formData, setFormData] = useState({
     username: "",
     email: "",
-    mobileNumber: "",
+    mobileNumber: "", 
   });
 
   const [errors, setErrors] = useState({
