@@ -58,11 +58,15 @@ export default function Navbar() {
 
   return (
     <nav className="bg-white shadow-md">
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="max-w-7xl mx-auto px-6 py-3">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="text-2xl font-bold text-blue-600">
-            YesAuction
+          <Link to="/" className="flex items-center shrink-0">
+            <img
+              src="/YesAuctionLogo.png"
+              alt="YesAuction"
+              className="h-10 w-auto object-contain hover:opacity-90 transition"
+            />
           </Link>
 
           {/* Desktop Search */}
@@ -195,7 +199,7 @@ export default function Navbar() {
                     >
                       Dashboard
                     </Link>
-                    
+
                     {(user.roles?.includes("ROLE_ADMIN") ||
                       user.roles?.includes("ADMIN")) && (
                       <Link
